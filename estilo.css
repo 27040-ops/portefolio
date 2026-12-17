@@ -240,6 +240,52 @@ th {
   padding: 1.5rem 1rem;
 }
 
+.ar-viewport {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #090b0e;
+  border: 1px solid var(--border);
+}
+
+.ar-viewport a-scene {
+  width: 100%;
+  height: 100%;
+}
+
+.ar-viewport video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  z-index: 1 !important;
+  display: block !important;
+}
+
+.ar-viewport canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 2 !important;
+  background: transparent !important;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.error-box {
+  border-color: var(--err);
+  background: rgba(230, 57, 70, 0.12);
+  padding: 1rem;
+  border-radius: 10px;
+  margin-top: 1rem;
+}
+
 .ar-status {
   display: inline-block;
   padding: 0.35rem 0.8rem;
