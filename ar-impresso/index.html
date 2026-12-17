@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AR Impresso (Experiência A) — Nuno Rainho</title>
+  <link rel="stylesheet" href="../estilo.css">
+
+  <!-- Bibliotecas A-Frame e MindAR carregadas online -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+  <style>
+    .ar-viewport {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #090b0e;
+      border: 1px solid var(--border);
+    }
+
+    .ar-viewport a-scene {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .error-box {
+      border-color: var(--err);
+      background: rgba(230, 57, 70, 0.12);
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">Nuno Rainho</a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html#projetos">Projetos</a>
+        <a href="index.html" aria-current="page">AR Impresso</a>
+        <a href="../ar-ecra/index.html">AR Ecrã</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Experiência A — AR Impresso (Webcam)</h1>
+      <p>
+        Esta experiência corre no computador com a webcam e usa um objeto físico impresso
+        como alvo, levando o portefólio para fora do ecrã.
+      </p>
+    </section>
+
+    <!-- 1. ÁREA INTERATIVA DE REALIDADE AUMENTADA -->
+    <section class="ar-box" aria-labelledby="titulo-experiencia">
+      <h2 id="titulo-experiencia">Experiência interativa</h2>
+
+      <!-- Ecrã de entrada antes de pedir a câmara -->
+      <div id="ecra-entrada" class="ar-entry">
+        <h3>Pronto para iniciar?</h3>
+        <p>
+          Antes de ativar a webcam, garante que tens o alvo impresso à mão e boa iluminação.
+          Ao clicar abaixo, o navegador vai pedir permissão para usar a câmara.
+        </p>
+        <button id="btn-iniciar" class="btn btn-primary" type="button">
+          Ativar câmara e iniciar AR
+        </button>
+      </div>
+
+      <!-- Mensagem se a câmara for recusada ou indisponível -->
+      <div id="erro-camara" class="error-box hidden" role="alert">
+        <h3>Não foi possível aceder à câmara</h3>
+        <p>
+          A permissão da webcam foi recusada ou não existe câmara disponível neste dispositivo.
+          Para experimentar, autoriza o acesso à câmara nas definições do navegador e recarrega a página,
+          ou consulta a <strong>versão sem câmara</strong> mais abaixo.
+        </p>
+      </div>
+
+      <!-- Contentor da cena AR e indicador dos 3 estados -->
+      <div id="zona-ar" class="hidden">
+        <p id="estado-ar" class="ar-status" data-state="procurando" aria-live="polite">
+          Estado: À procura do alvo impresso...
+        </p>
+
+        <div id="viewport-ar" class="ar-viewport"></div>
+
+        <div class="actions" style="margin-top: 0.9rem;">
+          <button id="btn-parar" class="btn" type="button">Parar câmara</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INSTRUÇÕES E ALVO PARA DESCARREGAR / IMPRIMIR -->
+    <section>
+      <h2>Instruções de uso e alvo</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Como usar</h3>
+          <ol>
+            <li>Descarrega e imprime a imagem do alvo (em papel mate, sem reflexos fortes).</li>
+            <li>Abre esta página no computador e clica em <strong>Ativar câmara e iniciar AR</strong>.</li>
+            <li>Mostra o impresso à webcam a cerca de 25 a 40 cm de distância.</li>
+            <li>Mantém o alvo visível para explorar os elementos 3D ancorados no papel.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>Alvo para imprimir</h3>
+          <p>Guarda a imagem original abaixo ou imprime-a diretamente para testar a experiência:</p>
+          <img src="alvo/alvo.png" alt="Imagem do alvo impresso para a Experiência A">
+          <div class="actions">
+            <a class="btn btn-primary" href="alvo/alvo.png" download="alvo-impresso.png">
+              Descarregar alvo (.png)
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. VÍDEO DE DEMONSTRAÇÃO (20 A 50 SEGUNDOS) -->
+    <section>
+      <h2>Vídeo de demonstração</h2>
+      <p>Gravação da experiência a funcionar em tempo real (20 a 50 segundos):</p>
+      <video controls preload="metadata" width="960">
+        <source src="../media/demo-ar-impresso.mp4" type="video/mp4">
+        O teu navegador não suporta a reprodução de vídeo HTML5.
+      </video>
+    </section>
+
+    <!-- 4. VERSÃO SEM CÂMARA -->
+    <section>
+      <h2>Versão sem câmara</h2>
+      <div class="ar-fallback">
+        <p>
+          Se estiveres num dispositivo sem webcam ou não quiseres ativar a câmara, podes ver aqui
+          o conteúdo que aparece ancorado sobre o objeto impresso:
+        </p>
+        <ul>
+          <li><strong>Elemento principal:</strong> Composição geométrica tridimensional animada e etiqueta interativa ancorada sobre a superfície do alvo impresso.</li>
+          <li><strong>Ligação ao projeto:</strong> Estende a identidade visual impressa para o espaço digital, permitindo explorar a peça de forma interativa em tempo real.</li>
+        </ul>
+        <p><a class="btn" href="../projetos/projeto-1.html">Ver projeto completo no portefólio</a></p>
+      </div>
+    </section>
+
+    <!-- 5. PROCESSO E RESPOSTA À PERGUNTA DA EXPERIÊNCIA -->
+    <section>
+      <h2>Processo e conceito</h2>
+      <p>
+        <strong>O que ganha por estar ancorado neste objeto impresso?</strong><br>
+        O impresso funciona como um objeto físico que qualquer pessoa pode segurar e rodar na mão, transformando uma peça gráfica estática numa experiência interativa em tempo real — algo que um vídeo passivo não permite.
+      </p>
+      <p>
+        <strong>Decisões de desenho do alvo e da cena:</strong>
+        O alvo foi desenhado com contraste nítido e detalhes assimétricos para facilitar o rastreamento no MindAR, acompanhado de uma malha 3D simples e legível sobre a imagem.
+      </p>
+    </section>
+
+    <!-- 6. FICHA TÉCNICA -->
+    <section>
+      <h2>Ficha técnica</h2>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>Experiência</th>
+            <td>Experiência A — AR Impresso (Image Tracking)</td>
+          </tr>
+          <tr>
+            <th>Dispositivo alvo</th>
+            <td>Computador com webcam</td>
+          </tr>
+          <tr>
+            <th>Bibliotecas</th>
+            <td>A-Frame 1.5.0 · MindAR 1.2.5</td>
+          </tr>
+          <tr>
+            <th>Ficheiros do alvo</th>
+            <td><code>alvo/alvo.png</code> e <code>alvo/alvo.mind</code></td>
+          </tr>
+          <tr>
+            <th>Autoria</th>
+            <td>Nuno Rainho · CTeSP Design Multimédia e Audiovisuais (2026/27)</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Nuno Rainho · CTeSP Design Multimédia e Audiovisuais (ESTG — Politécnico de Portalegre)</span>
+      <span>Ano letivo 2026/27</span>
+    </div>
+  </footer>
+
+  <script>
+    const btnIniciar = document.getElementById("btn-iniciar");
+    const btnParar = document.getElementById("btn-parar");
+    const ecraEntrada = document.getElementById("ecra-entrada");
+    const erroCamara = document.getElementById("erro-camara");
+    const zonaAr = document.getElementById("zona-ar");
+    const viewportAr = document.getElementById("viewport-ar");
+    const estadoAr = document.getElementById("estado-ar");
+
+    function atualizarEstado(tipo, texto) {
+      estadoAr.dataset.state = tipo;
+      estadoAr.textContent = texto;
+    }
+
+    function criarCenaAR() {
+      viewportAr.innerHTML = `
+        <a-scene
+          mindar-image="imageTargetSrc: ./alvo/alvo.mind; autoStart: true; uiScanning: no; uiLoading: no;"
+          color-space="sRGB"
+          renderer="colorManagement: true, physicallyCorrectLights"
+          vr-mode-ui="enabled: false"
+          device-orientation-permission-ui="enabled: false"
+          embedded>
+          <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+          <a-entity id="alvo-entidade" mindar-image-target="targetIndex: 0">
+            <a-plane position="0 0 0" height="0.7" width="1" color="#181c23" opacity="0.9"></a-plane>
+            <a-box
+              position="0 0.15 0.2"
+              depth="0.25"
+              height="0.25"
+              width="0.25"
+              color="#4ea8de"
+              animation="property: rotation; to: 0 360 0; loop: true; dur: 4500; easing: linear">
+            </a-box>
+            <a-text
+              value="Projeto Interativo"
+              position="0 -0.22 0.05"
+              align="center"
+              color="#ffffff"
+              width="1.6">
+            </a-text>
+          </a-entity>
+        </a-scene>
+      `;
+
+      const cena = viewportAr.querySelector("a-scene");
+      const alvoEntidade = viewportAr.querySelector("#alvo-entidade");
+
+      // Estado 1: À procura
+      atualizarEstado("procurando", "Estado: À procura do alvo impresso...");
+
+      // Estado 2: Encontrado
+      alvoEntidade.addEventListener("targetFound", () => {
+        atualizarEstado("encontrado", "Estado: Alvo encontrado!");
+      });
+
+      // Estado 3: Perdido
+      alvoEntidade.addEventListener("targetLost", () => {
+        atualizarEstado("perdido", "Estado: Alvo perdido. Volta a apontar para o impresso.");
+      });
+
+      // Caso o MindAR detete erro de câmara
+      cena.addEventListener("arError", () => {
+        zonaAr.classList.add("hidden");
+        erroCamara.classList.remove("hidden");
+      });
+    }
+
+    btnIniciar.addEventListener("click", async () => {
+      erroCamara.classList.add("hidden");
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        ecraEntrada.classList.add("hidden");
+        erroCamara.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        // Verifica permissão da webcam antes de arrancar a cena
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        stream.getTracks().forEach((track) => track.stop());
+
+        ecraEntrada.classList.add("hidden");
+        zonaAr.classList.remove("hidden");
+        criarCenaAR();
+      } catch (err) {
+        ecraEntrada.classList.add("hidden");
+        erroCamara.classList.remove("hidden");
+      }
+    });
+
+    btnParar.addEventListener("click", () => {
+      const cena = viewportAr.querySelector("a-scene");
+      if (cena && cena.systems["mindar-image-system"]) {
+        cena.systems["mindar-image-system"].stop();
+      }
+      viewportAr.innerHTML = "";
+      zonaAr.classList.add("hidden");
+      ecraEntrada.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

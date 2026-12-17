@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AR Ecrã (Experiência B) — Nuno Rainho</title>
+  <link rel="stylesheet" href="../estilo.css">
+
+  <!-- Bibliotecas A-Frame e MindAR carregadas online -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+  <style>
+    .ar-viewport {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #090b0e;
+      border: 1px solid var(--border);
+    }
+
+    .ar-viewport a-scene {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .error-box {
+      border-color: var(--err);
+      background: rgba(230, 57, 70, 0.12);
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">Nuno Rainho</a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html#projetos">Projetos</a>
+        <a href="../ar-impresso/index.html">AR Impresso</a>
+        <a href="index.html" aria-current="page">AR Ecrã</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Experiência B — AR Ecrã (Telemóvel)</h1>
+      <p>
+        Esta experiência usa a câmara do telemóvel apontada ao alvo apresentado no ecrã do portefólio
+        para revelar uma camada extra de processo, composição e exploração visual interativa em Realidade Aumentada.
+      </p>
+    </section>
+
+    <!-- 1. ÁREA INTERATIVA DE REALIDADE AUMENTADA -->
+    <section class="ar-box" aria-labelledby="titulo-experiencia-b">
+      <h2 id="titulo-experiencia-b">Experiência interativa (telemóvel)</h2>
+
+      <!-- Ecrã de entrada antes de pedir a câmara -->
+      <div id="ecra-entrada" class="ar-entry">
+        <h3>Pronto para apontar ao ecrã?</h3>
+        <p>
+          Abre o alvo no ecrã do computador (ou noutra tela) e reduz o brilho excessivo que cause reflexos.
+          Ao carregar no botão abaixo, o telemóvel vai pedir acesso à câmara traseira.
+        </p>
+        <button id="btn-iniciar" class="btn btn-primary" type="button">
+          Ativar câmara e iniciar AR
+        </button>
+      </div>
+
+      <!-- Mensagem se a câmara for recusada ou indisponível -->
+      <div id="erro-camara" class="error-box hidden" role="alert">
+        <h3>Não foi possível aceder à câmara</h3>
+        <p>
+          A permissão da câmara foi recusada ou o navegador bloqueou o acesso.
+          Verifica as permissões de câmara do navegador (e garante que a página está em HTTPS)
+          ou consulta a <strong>versão sem câmara</strong> mais abaixo.
+        </p>
+      </div>
+
+      <!-- Contentor da cena AR e indicador dos 3 estados -->
+      <div id="zona-ar" class="hidden">
+        <p id="estado-ar" class="ar-status" data-state="procurando" aria-live="polite">
+          Estado: À procura do alvo no ecrã...
+        </p>
+
+        <div id="viewport-ar" class="ar-viewport"></div>
+
+        <div class="actions" style="margin-top: 0.9rem;">
+          <button id="btn-parar" class="btn" type="button">Parar câmara</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INSTRUÇÕES E ALVO MOSTRADO NO ECRÃ -->
+    <section>
+      <h2>Instruções de uso e alvo no ecrã</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Como usar</h3>
+          <ol>
+            <li>Abre o portefólio no ecrã do computador e mostra a imagem alvo do ecrã.</li>
+            <li>Abre esta página (<strong>AR Ecrã</strong>) no telemóvel e toca em <strong>Ativar câmara e iniciar AR</strong>.</li>
+            <li>Aponta a câmara do telemóvel ao alvo no ecrã evitando reflexos diretos de luz.</li>
+            <li>Explora os elementos revelados sobre o ecrã.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>Alvo para mostrar no ecrã</h3>
+          <p>Imagem mostrada no ecrã para rastreio pela câmara do telemóvel:</p>
+          <img src="alvo/alvo-ecra.png" alt="Imagem do alvo no ecrã para a Experiência B">
+          <div class="actions">
+            <a class="btn btn-primary" href="alvo/alvo-ecra.png" download="alvo-ecra.png">
+              Descarregar alvo (.png)
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. VÍDEO DE DEMONSTRAÇÃO (20 A 50 SEGUNDOS) -->
+    <section>
+      <h2>Vídeo de demonstração</h2>
+      <p>Gravação da experiência com o telemóvel apontado ao ecrã (20 a 50 segundos):</p>
+      <video controls preload="metadata" width="960">
+        <source src="../media/demo-ar-ecra.mp4" type="video/mp4">
+        O teu navegador não suporta a reprodução de vídeo HTML5.
+      </video>
+    </section>
+
+    <!-- 4. VERSÃO SEM CÂMARA -->
+    <section>
+      <h2>Versão sem câmara</h2>
+      <div class="ar-fallback">
+        <p>
+          Se não puderes usar a câmara do telemóvel neste momento, aqui está o resumo do conteúdo
+          extra revelado por esta experiência:
+        </p>
+        <ul>
+          <li><strong>Camada extra (processo / making of):</strong> Revela uma leitura complementar da composição visual e do processo multimédia através de um elemento geométrico animado em 3D sobre o ecrã.</li>
+          <li><strong>Notas técnicas:</strong> O rastreamento baseia-se no ficheiro compilado <code>alvo-ecra.mind</code>, permitindo apresentar a camada interativa diretamente no navegador sem instalar aplicações.</li>
+        </ul>
+        <p><a class="btn" href="../projetos/projeto-2.html">Ver projeto associado</a></p>
+      </div>
+    </section>
+
+    <!-- 5. PROCESSO E RESPOSTA À PERGUNTA DA EXPERIÊNCIA -->
+    <section>
+      <h2>Processo e conceito</h2>
+      <p>
+        <strong>O que ganha por estar ancorado no próprio portefólio no ecrã?</strong><br>
+        O ecrã funciona como montra limpa e o telemóvel abre uma segunda camada de leitura no mesmo espaço, revelando processo, bastidores ou elementos 3D sem sobrecarregar a página inicial.
+      </p>
+      <p>
+        <strong>Decisões do alvo de ecrã:</strong>
+        O alvo foi preparado com contraste nítido e formas claras para facilitar a deteção pela câmara, reduzindo o brilho do ecrã e evitando reflexos diretos ou detalhes demasiado finos.
+      </p>
+    </section>
+
+    <!-- 6. FICHA TÉCNICA -->
+    <section>
+      <h2>Ficha técnica</h2>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>Experiência</th>
+            <td>Experiência B — AR Ecrã (Image Tracking)</td>
+          </tr>
+          <tr>
+            <th>Dispositivo alvo</th>
+            <td>Telemóvel a apontar para ecrã do portefólio</td>
+          </tr>
+          <tr>
+            <th>Bibliotecas</th>
+            <td>A-Frame 1.5.0 · MindAR 1.2.5</td>
+          </tr>
+          <tr>
+            <th>Ficheiros do alvo</th>
+            <td><code>alvo/alvo-ecra.png</code> e <code>alvo/alvo-ecra.mind</code></td>
+          </tr>
+          <tr>
+            <th>Autoria</th>
+            <td>Nuno Rainho · CTeSP Design Multimédia e Audiovisuais (2026/27)</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Nuno Rainho · CTeSP Design Multimédia e Audiovisuais (ESTG — Politécnico de Portalegre)</span>
+      <span>Ano letivo 2026/27</span>
+    </div>
+  </footer>
+
+  <script>
+    const btnIniciar = document.getElementById("btn-iniciar");
+    const btnParar = document.getElementById("btn-parar");
+    const ecraEntrada = document.getElementById("ecra-entrada");
+    const erroCamara = document.getElementById("erro-camara");
+    const zonaAr = document.getElementById("zona-ar");
+    const viewportAr = document.getElementById("viewport-ar");
+    const estadoAr = document.getElementById("estado-ar");
+
+    function atualizarEstado(tipo, texto) {
+      estadoAr.dataset.state = tipo;
+      estadoAr.textContent = texto;
+    }
+
+    function criarCenaAR() {
+      viewportAr.innerHTML = `
+        <a-scene
+          mindar-image="imageTargetSrc: ./alvo/alvo-ecra.mind; autoStart: true; uiScanning: no; uiLoading: no;"
+          color-space="sRGB"
+          renderer="colorManagement: true, physicallyCorrectLights"
+          vr-mode-ui="enabled: false"
+          device-orientation-permission-ui="enabled: false"
+          embedded>
+          <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+          <a-entity id="alvo-ecra-entidade" mindar-image-target="targetIndex: 0">
+            <a-plane position="0 0 0" height="0.7" width="1" color="#181c23" opacity="0.9"></a-plane>
+            <a-octahedron
+              position="0 0.15 0.2"
+              radius="0.2"
+              color="#f4a261"
+              animation="property: rotation; to: 360 360 0; loop: true; dur: 5000; easing: linear">
+            </a-octahedron>
+            <a-text
+              value="Making Of / Processo"
+              position="0 -0.22 0.05"
+              align="center"
+              color="#ffffff"
+              width="1.6">
+            </a-text>
+          </a-entity>
+        </a-scene>
+      `;
+
+      const cena = viewportAr.querySelector("a-scene");
+      const alvoEntidade = viewportAr.querySelector("#alvo-ecra-entidade");
+
+      // Estado 1: À procura
+      atualizarEstado("procurando", "Estado: À procura do alvo no ecrã...");
+
+      // Estado 2: Encontrado
+      alvoEntidade.addEventListener("targetFound", () => {
+        atualizarEstado("encontrado", "Estado: Alvo encontrado no ecrã!");
+      });
+
+      // Estado 3: Perdido
+      alvoEntidade.addEventListener("targetLost", () => {
+        atualizarEstado("perdido", "Estado: Alvo perdido. Aponta novamente ao ecrã.");
+      });
+
+      cena.addEventListener("arError", () => {
+        zonaAr.classList.add("hidden");
+        erroCamara.classList.remove("hidden");
+      });
+    }
+
+    btnIniciar.addEventListener("click", async () => {
+      erroCamara.classList.add("hidden");
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        ecraEntrada.classList.add("hidden");
+        erroCamara.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        let stream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" } }
+          });
+        } catch (e) {
+          stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        }
+
+        stream.getTracks().forEach((track) => track.stop());
+
+        ecraEntrada.classList.add("hidden");
+        zonaAr.classList.remove("hidden");
+        criarCenaAR();
+      } catch (err) {
+        ecraEntrada.classList.add("hidden");
+        erroCamara.classList.remove("hidden");
+      }
+    });
+
+    btnParar.addEventListener("click", () => {
+      const cena = viewportAr.querySelector("a-scene");
+      if (cena && cena.systems["mindar-image-system"]) {
+        cena.systems["mindar-image-system"].stop();
+      }
+      viewportAr.innerHTML = "";
+      zonaAr.classList.add("hidden");
+      ecraEntrada.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
