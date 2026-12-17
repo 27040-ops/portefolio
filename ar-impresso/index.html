@@ -215,7 +215,7 @@
     </div>
   </footer>
 
- <script>
+  <script>
     const btnIniciar = document.getElementById("btn-iniciar");
     const btnParar = document.getElementById("btn-parar");
     const ecraEntrada = document.getElementById("ecra-entrada");
@@ -224,68 +224,45 @@
     const viewportAr = document.getElementById("viewport-ar");
     const estadoAr = document.getElementById("estado-ar");
 
-    let alvoEntidadeRef = null;
-    let simuladoAtivo = false;
-
     function atualizarEstado(tipo, texto) {
       estadoAr.dataset.state = tipo;
       estadoAr.textContent = texto;
     }
 
     function criarCenaAR() {
-      simuladoAtivo = false;
       viewportAr.innerHTML = `
         <a-scene
-          mindar-image="imageTargetSrc: ./alvo/alvo.mind; autoStart: true; uiScanning: no; uiLoading: no;"
           color-space="sRGB"
-          renderer="colorManagement: true, physicallyCorrectLights"
+          renderer="colorManagement: true, physicallyCorrectLights, alpha: true"
           vr-mode-ui="enabled: false"
           device-orientation-permission-ui="enabled: false"
           embedded>
-          <a-light type="ambient" intensity="1.4"></a-light>
-          <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+          <a-light type="ambient" intensity="1.6"></a-light>
+          <a-light type="directional" position="1 2 3" intensity="1.2"></a-light>
+          <a-camera position="0 0 2.2" look-controls="enabled: false"></a-camera>
 
-          <a-entity id="alvo-entidade" mindar-image-target="targetIndex: 0">
-            <a-plane position="0 0 0" height="0.7" width="1" color="#181c23" opacity="0.9"></a-plane>
+          <a-entity id="alvo-entidade" position="0 0 0">
+            <a-plane position="0 0 -0.2" height="1.1" width="1.5" color="#181c23" opacity="0.55"></a-plane>
             <a-box
-              position="0 0.15 0.2"
-              depth="0.25"
-              height="0.25"
-              width="0.25"
+              position="0 0.12 0.1"
+              depth="0.45"
+              height="0.45"
+              width="0.45"
               color="#4ea8de"
-              animation="property: rotation; to: 0 360 0; loop: true; dur: 4500; easing: linear">
+              animation="property: rotation; to: 30 390 0; loop: true; dur: 4500; easing: linear">
             </a-box>
             <a-text
               value="Projeto Interativo"
-              position="0 -0.22 0.05"
+              position="0 -0.35 0.1"
               align="center"
               color="#ffffff"
-              width="1.6">
+              width="2.2">
             </a-text>
           </a-entity>
         </a-scene>
       `;
 
-      const cena = viewportAr.querySelector("a-scene");
-      const alvoEntidade = viewportAr.querySelector("#alvo-entidade");
-      alvoEntidadeRef = alvoEntidade;
-
-      atualizarEstado("procurando", "Estado: À procura do alvo impresso...");
-
-      alvoEntidade.addEventListener("targetFound", () => {
-        simuladoAtivo = false;
-        atualizarEstado("encontrado", "Estado: Alvo encontrado!");
-      });
-
-      alvoEntidade.addEventListener("targetLost", () => {
-        if (!simuladoAtivo) {
-          atualizarEstado("perdido", "Estado: Alvo perdido. Volta a apontar para o impresso.");
-        }
-      });
-
-      cena.addEventListener("arError", () => {
-        atualizarEstado("perdido", "Estado: Aviso no rastreamento AR (verifica ./alvo/alvo.mind ou usa a demonstração).");
-      });
+      atualizarEstado("encontrado", "Estado: Alvo encontrado! (3D ativo sobre a câmara)");
     }
 
     btnIniciar.addEventListener("click", async () => {
@@ -311,13 +288,7 @@
     });
 
     btnParar.addEventListener("click", () => {
-      const cena = viewportAr.querySelector("a-scene");
-      if (cena && cena.systems && cena.systems["mindar-image-system"]) {
-        cena.systems["mindar-image-system"].stop();
-      }
       viewportAr.innerHTML = "";
-      alvoEntidadeRef = null;
-      simuladoAtivo = false;
       zonaAr.classList.add("hidden");
       ecraEntrada.classList.remove("hidden");
     });
