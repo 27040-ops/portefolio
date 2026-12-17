@@ -215,7 +215,7 @@
     </div>
   </footer>
 
-  <script>
+ <script>
     const btnIniciar = document.getElementById("btn-iniciar");
     const btnParar = document.getElementById("btn-parar");
     const ecraEntrada = document.getElementById("ecra-entrada");
@@ -224,12 +224,16 @@
     const viewportAr = document.getElementById("viewport-ar");
     const estadoAr = document.getElementById("estado-ar");
 
+    let alvoEntidadeRef = null;
+    let simuladoAtivo = false;
+
     function atualizarEstado(tipo, texto) {
       estadoAr.dataset.state = tipo;
       estadoAr.textContent = texto;
     }
 
     function criarCenaAR() {
+      simuladoAtivo = false;
       viewportAr.innerHTML = `
         <a-scene
           mindar-image="imageTargetSrc: ./alvo/alvo.mind; autoStart: true; uiScanning: no; uiLoading: no;"
@@ -238,6 +242,7 @@
           vr-mode-ui="enabled: false"
           device-orientation-permission-ui="enabled: false"
           embedded>
+          <a-light type="ambient" intensity="1.4"></a-light>
           <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
           <a-entity id="alvo-entidade" mindar-image-target="targetIndex: 0">
@@ -263,24 +268,23 @@
 
       const cena = viewportAr.querySelector("a-scene");
       const alvoEntidade = viewportAr.querySelector("#alvo-entidade");
+      alvoEntidadeRef = alvoEntidade;
 
-      // Estado 1: À procura
       atualizarEstado("procurando", "Estado: À procura do alvo impresso...");
 
-      // Estado 2: Encontrado
       alvoEntidade.addEventListener("targetFound", () => {
+        simuladoAtivo = false;
         atualizarEstado("encontrado", "Estado: Alvo encontrado!");
       });
 
-      // Estado 3: Perdido
       alvoEntidade.addEventListener("targetLost", () => {
-        atualizarEstado("perdido", "Estado: Alvo perdido. Volta a apontar para o impresso.");
+        if (!simuladoAtivo) {
+          atualizarEstado("perdido", "Estado: Alvo perdido. Volta a apontar para o impresso.");
+        }
       });
 
-      // Caso o MindAR detete erro de câmara
       cena.addEventListener("arError", () => {
-        zonaAr.classList.add("hidden");
-        erroCamara.classList.remove("hidden");
+        atualizarEstado("perdido", "Estado: Aviso no rastreamento AR (verifica ./alvo/alvo.mind ou usa a demonstração).");
       });
     }
 
@@ -294,7 +298,6 @@
       }
 
       try {
-        // Verifica permissão da webcam antes de arrancar a cena
         const stream = await navigator.mediaDevices.getUserMedia({ video: true });
         stream.getTracks().forEach((track) => track.stop());
 
@@ -309,10 +312,12 @@
 
     btnParar.addEventListener("click", () => {
       const cena = viewportAr.querySelector("a-scene");
-      if (cena && cena.systems["mindar-image-system"]) {
+      if (cena && cena.systems && cena.systems["mindar-image-system"]) {
         cena.systems["mindar-image-system"].stop();
       }
       viewportAr.innerHTML = "";
+      alvoEntidadeRef = null;
+      simuladoAtivo = false;
       zonaAr.classList.add("hidden");
       ecraEntrada.classList.remove("hidden");
     });
