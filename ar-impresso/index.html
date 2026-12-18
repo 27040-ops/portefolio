@@ -6,7 +6,6 @@
   <title>AR Impresso (Experiência A) — Nuno Rainho</title>
   <link rel="stylesheet" href="../estilo.css">
 
-  <!-- Bibliotecas A-Frame e MindAR carregadas online -->
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
@@ -21,9 +20,12 @@
       border: 1px solid var(--border);
     }
 
-    .ar-viewport a-scene {
-      width: 100%;
-      height: 100%;
+    .ar-viewport a-scene,
+    .ar-viewport .a-canvas {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
     }
 
     .ar-viewport video {
@@ -87,11 +89,9 @@
       </p>
     </section>
 
-    <!-- 1. ÁREA INTERATIVA DE REALIDADE AUMENTADA -->
     <section class="ar-box" aria-labelledby="titulo-experiencia">
       <h2 id="titulo-experiencia">Experiência interativa</h2>
 
-      <!-- Ecrã de entrada antes de pedir a câmara -->
       <div id="ecra-entrada" class="ar-entry">
         <h3>Pronto para iniciar?</h3>
         <p>
@@ -103,17 +103,13 @@
         </button>
       </div>
 
-      <!-- Mensagem se a câmara for recusada ou indisponível -->
       <div id="erro-camara" class="error-box hidden" role="alert">
         <h3>Não foi possível aceder à câmara</h3>
         <p id="erro-camara-detalhe">
           A permissão da webcam foi recusada ou não existe câmara disponível neste dispositivo.
-          Para experimentar, autoriza o acesso à câmara nas definições do navegador e recarrega a página,
-          ou consulta a <strong>versão sem câmara</strong> mais abaixo.
         </p>
       </div>
 
-      <!-- Contentor da cena AR e indicador dos 3 estados -->
       <div id="zona-ar" class="hidden">
         <p id="estado-ar" class="ar-status" data-state="procurando" aria-live="polite">
           Estado: À procura do alvo impresso...
@@ -127,7 +123,6 @@
       </div>
     </section>
 
-    <!-- 2. INSTRUÇÕES E ALVO PARA DESCARREGAR / IMPRIMIR -->
     <section>
       <h2>Instruções de uso e alvo</h2>
       <div class="grid">
@@ -135,7 +130,7 @@
           <h3>Como usar</h3>
           <ol>
             <li>Descarrega e imprime a imagem do alvo (em papel mate, sem reflexos fortes).</li>
-            <li>Abre esta página no computador e clica em <strong>Ativar câmara e iniciar AR</strong>.</li>
+            <li>Abre esta página num servidor HTTP/HTTPS (Live Server ou GitHub Pages).</li>
             <li>Mostra o impresso à webcam a cerca de 25 a 40 cm de distância.</li>
             <li>Mantém o alvo visível para explorar os elementos 3D ancorados no papel.</li>
           </ol>
@@ -154,7 +149,6 @@
       </div>
     </section>
 
-    <!-- 3. VÍDEO DE DEMONSTRAÇÃO (20 A 50 SEGUNDOS) -->
     <section>
       <h2>Vídeo de demonstração</h2>
       <p>Gravação da experiência a funcionar em tempo real (20 a 50 segundos):</p>
@@ -164,7 +158,6 @@
       </video>
     </section>
 
-    <!-- 4. VERSÃO SEM CÂMARA -->
     <section>
       <h2>Versão sem câmara</h2>
       <div class="ar-fallback">
@@ -180,44 +173,23 @@
       </div>
     </section>
 
-    <!-- 5. PROCESSO E RESPOSTA À PERGUNTA DA EXPERIÊNCIA -->
     <section>
       <h2>Processo e conceito</h2>
       <p>
         <strong>O que ganha por estar ancorado neste objeto impresso?</strong><br>
-        O impresso funciona como um objeto físico que qualquer pessoa pode segurar e rodar na mão, transformando uma peça gráfica estática numa experiência interativa em tempo real — algo que um vídeo passivo não permite.
-      </p>
-      <p>
-        <strong>Decisões de desenho do alvo e da cena:</strong>
-        O alvo foi desenhado com contraste nítido e detalhes assimétricos para facilitar o rastreamento no MindAR, acompanhado de uma malha 3D simples e legível sobre a imagem.
+        O impresso funciona como um objeto físico que qualquer pessoa pode segurar e rodar na mão, transformando uma peça gráfica estática numa experiência interativa em tempo real.
       </p>
     </section>
 
-    <!-- 6. FICHA TÉCNICA -->
     <section>
       <h2>Ficha técnica</h2>
       <div class="table-wrap">
         <table>
-          <tr>
-            <th>Experiência</th>
-            <td>Experiência A — AR Impresso (Image Tracking)</td>
-          </tr>
-          <tr>
-            <th>Dispositivo alvo</th>
-            <td>Computador com webcam</td>
-          </tr>
-          <tr>
-            <th>Bibliotecas</th>
-            <td>A-Frame 1.5.0 · MindAR 1.2.5</td>
-          </tr>
-          <tr>
-            <th>Ficheiros do alvo</th>
-            <td><code>alvo/alvo.png</code> e <code>alvo/alvo.mind</code></td>
-          </tr>
-          <tr>
-            <th>Autoria</th>
-            <td>Nuno Rainho · CTeSP Design Multimédia e Audiovisuais (2026/27)</td>
-          </tr>
+          <tr><th>Experiência</th><td>Experiência A — AR Impresso (Image Tracking)</td></tr>
+          <tr><th>Dispositivo alvo</th><td>Computador com webcam</td></tr>
+          <tr><th>Bibliotecas</th><td>A-Frame 1.5.0 · MindAR 1.2.5</td></tr>
+          <tr><th>Ficheiros do alvo</th><td><code>alvo/alvo.png</code> e <code>alvo/alvo.mind</code></td></tr>
+          <tr><th>Autoria</th><td>Nuno Rainho · CTeSP Design Multimédia e Audiovisuais (2026/27)</td></tr>
         </table>
       </div>
     </section>
@@ -244,54 +216,60 @@
 
     let sceneEl = null;
     let arSystem = null;
-    let iniciando = false;
-    let alvoEncontrado = false;
     let badgeEl = null;
+    let iniciando = false;
+    let jaEncontrouUmaVez = false;
 
     function atualizarEstado(tipo, texto) {
       estadoAr.dataset.state = tipo;
       estadoAr.textContent = texto;
       if (badgeEl) {
-        badgeEl.textContent = tipo === "encontrado" ? "Alvo detetado" : "A aguardar alvo";
+        if (tipo === "encontrado") badgeEl.textContent = "Alvo detetado";
+        else if (tipo === "perdido") badgeEl.textContent = "Alvo perdido";
+        else badgeEl.textContent = "A aguardar alvo";
       }
     }
 
-    function mostrarErro(mensagemExtra) {
+    function mostrarErro(msg) {
       zonaAr.classList.add("hidden");
       ecraEntrada.classList.remove("hidden");
       erroCamara.classList.remove("hidden");
-      if (mensagemExtra && erroCamaraDetalhe) {
-        erroCamaraDetalhe.textContent = mensagemExtra;
-      }
+      erroCamaraDetalhe.textContent = msg;
     }
 
-    function pararStreamsResiduais() {
+    function pararStreams() {
       viewportAr.querySelectorAll("video").forEach((vid) => {
-        const stream = vid.srcObject;
-        if (stream && typeof stream.getTracks === "function") {
-          stream.getTracks().forEach((track) => track.stop());
+        const s = vid.srcObject;
+        if (s && typeof s.getTracks === "function") {
+          s.getTracks().forEach((t) => t.stop());
         }
         vid.srcObject = null;
+      });
+      document.querySelectorAll("body > video, body > .mindar-ui-overlay").forEach((el) => {
+        if (el.tagName === "VIDEO" && el.srcObject && typeof el.srcObject.getTracks === "function") {
+          el.srcObject.getTracks().forEach((t) => t.stop());
+        }
       });
     }
 
     async function pararAR() {
-      alvoEncontrado = false;
+      jaEncontrouUmaVez = false;
 
       try {
-        if (arSystem && typeof arSystem.stop === "function") {
-          arSystem.stop();
+        if (arSystem) {
+          if (typeof arSystem.stop === "function") arSystem.stop();
         }
-      } catch (_) {}
+      } catch (e) {
+        console.warn("Erro ao parar arSystem:", e);
+      }
 
       try {
-        if (sceneEl && typeof sceneEl.pause === "function") {
-          sceneEl.pause();
-        }
-      } catch (_) {}
+        if (sceneEl && typeof sceneEl.pause === "function") sceneEl.pause();
+      } catch (e) {
+        console.warn("Erro ao pausar sceneEl:", e);
+      }
 
-      pararStreamsResiduais();
-
+      pararStreams();
       viewportAr.innerHTML = "";
       sceneEl = null;
       arSystem = null;
@@ -303,14 +281,18 @@
       atualizarEstado("procurando", "Estado: À procura do alvo impresso...");
     }
 
-    async function verificarTargetAcessivel(url) {
-      if (location.protocol === "file:") {
-        throw new Error("O MindAR exige um servidor HTTP/HTTPS (não funciona em file://).");
+    function traduzirErroCamara(err) {
+      const nome = err && err.name ? err.name : "";
+      if (nome === "NotAllowedError" || nome === "PermissionDeniedError") {
+        return "Permissão da câmara recusada no navegador. Clica no ícone junto ao URL e autoriza a câmara.";
       }
-      const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) {
-        throw new Error(`Não foi possível carregar ${url} (HTTP ${res.status}).`);
+      if (nome === "NotFoundError" || nome === "DevicesNotFoundError") {
+        return "Não foi detetada nenhuma webcam ligada a este computador.";
       }
+      if (nome === "NotReadableError" || nome === "TrackStartError") {
+        return "A câmara está ocupada por outra aplicação ou aba (fecha Zoom/Teams/OBS e tenta de novo).";
+      }
+      return err && err.message ? err.message : "Erro desconhecido ao iniciar a câmara/AR.";
     }
 
     btnIniciar.addEventListener("click", async () => {
@@ -319,26 +301,23 @@
       btnIniciar.disabled = true;
       erroCamara.classList.add("hidden");
 
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        mostrarErro("Este navegador não suporta acesso à câmara (mediaDevices.getUserMedia indisponível).");
-        iniciando = false;
-        btnIniciar.disabled = false;
-        return;
-      }
-
       try {
-        await verificarTargetAcessivel(TARGET_URL);
+        if (location.protocol === "file:") {
+          throw new Error("Abre via servidor local (Live Server / http://localhost) ou GitHub Pages.");
+        }
 
-        // Teste rápido de permissão antes de montar a cena completa
-        const testeStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" } },
-          audio: false
-        });
-        testeStream.getTracks().forEach((t) => t.stop());
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error("Este navegador não expõe mediaDevices.getUserMedia.");
+        }
+
+        const res = await fetch(TARGET_URL, { cache: "no-store" });
+        if (!res.ok) {
+          throw new Error(`alvo/alvo.mind não encontrado (HTTP ${res.status}).`);
+        }
 
         ecraEntrada.classList.add("hidden");
         zonaAr.classList.remove("hidden");
-        atualizarEstado("procurando", "Estado: A iniciar MindAR e à procura do alvo...");
+        atualizarEstado("procurando", "Estado: A pedir câmara e a iniciar MindAR...");
 
         viewportAr.innerHTML = `
           <div id="ar-badge" class="ar-badge">A aguardar alvo</div>
@@ -348,10 +327,9 @@
             vr-mode-ui="enabled: false"
             device-orientation-permission-ui="enabled: false"
             renderer="alpha: true; antialias: true; colorManagement: true"
-            mindar-image="imageTargetSrc: ${TARGET_URL}; autoStart: false; uiLoading: no; uiScanning: no; uiError: no;">
+            mindar-image="imageTargetSrc: ${TARGET_URL}; autoStart: false; uiLoading: no; uiScanning: no; uiError: no; filterMinCF: 0.0001; filterBeta: 1000;">
             <a-assets></a-assets>
             <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
-
             <a-entity id="alvo-0" mindar-image-target="targetIndex: 0">
               <a-box
                 position="0 0.22 0"
@@ -361,20 +339,8 @@
                 color="#4ea8de"
                 animation="property: rotation; to: 360 360 0; loop: true; dur: 6000; easing: linear">
               </a-box>
-              <a-plane
-                position="0 -0.26 0.02"
-                width="0.72"
-                height="0.16"
-                color="#090b0e"
-                opacity="0.82">
-              </a-plane>
-              <a-text
-                value="Projeto Interativo"
-                position="0 -0.26 0.04"
-                align="center"
-                width="1.3"
-                color="#ffffff">
-              </a-text>
+              <a-plane position="0 -0.26 0.02" width="0.72" height="0.16" color="#090b0e" opacity="0.82"></a-plane>
+              <a-text value="Projeto Interativo" position="0 -0.26 0.04" align="center" width="1.3" color="#ffffff"></a-text>
             </a-entity>
           </a-scene>
         `;
@@ -384,18 +350,23 @@
         const targetEntity = document.getElementById("alvo-0");
 
         targetEntity.addEventListener("targetFound", () => {
-          alvoEncontrado = true;
+          jaEncontrouUmaVez = true;
           atualizarEstado("encontrado", "Estado: Alvo encontrado!");
         });
 
         targetEntity.addEventListener("targetLost", () => {
-          alvoEncontrado = false;
-          atualizarEstado("procurando", "Estado: À procura do alvo impresso...");
+          atualizarEstado(
+            "perdido",
+            jaEncontrouUmaVez
+              ? "Estado: Alvo perdido. Volta a mostrar o impresso à câmara."
+              : "Estado: À procura do alvo impresso..."
+          );
         });
 
-        sceneEl.addEventListener("arError", () => {
+        sceneEl.addEventListener("arError", (ev) => {
+          console.error("MindAR arError:", ev);
           pararAR();
-          mostrarErro("O MindAR reportou um erro ao inicializar o rastreamento ou a câmara.");
+          mostrarErro("O MindAR falhou ao abrir a câmara ou o rastreamento.");
         });
 
         await new Promise((resolve) => {
@@ -405,17 +376,15 @@
 
         arSystem = sceneEl.systems["mindar-image-system"];
         if (!arSystem || typeof arSystem.start !== "function") {
-          throw new Error("Sistema mindar-image-system indisponível.");
+          throw new Error("mindar-image-system não carregou (verifica a ligação à CDN do MindAR).");
         }
 
         await arSystem.start();
         atualizarEstado("procurando", "Estado: À procura do alvo impresso...");
       } catch (err) {
+        console.error("Erro ao iniciar AR:", err);
         await pararAR();
-        const detalhe = err && err.message ? ` (${err.message})` : "";
-        mostrarErro(
-          `Não foi possível iniciar a experiência AR${detalhe}. Verifica se estás num servidor local/HTTPS (ex.: Live Server) e se o ficheiro alvo/alvo.mind existe.`
-        );
+        mostrarErro(traduzirErroCamara(err));
       } finally {
         iniciando = false;
         btnIniciar.disabled = false;
@@ -423,9 +392,7 @@
     });
 
     btnParar.addEventListener("click", pararAR);
-    window.addEventListener("beforeunload", () => {
-      pararStreamsResiduais();
-    });
+    window.addEventListener("beforeunload", pararStreams);
   </script>
 </body>
 </html>
